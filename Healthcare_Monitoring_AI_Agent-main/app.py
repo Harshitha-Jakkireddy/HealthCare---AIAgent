@@ -1957,9 +1957,10 @@ except NameError:
 try:
     from chatbot import handle_query
     chatbot_available = True
-except Exception:
-    handle_query = None
+except Exception as e:
     chatbot_available = False
+    print("CHATBOT IMPORT ERROR:", e)
+    st.error(f"Chatbot import failed: {e}")
 
 if "chat_history" not in st.session_state:
     st.session_state.chat_history = []
